@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10271f">
+<title>Le Grand Tournoi de Noël</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--bg:#10271f;--bg2:#193b2d;--gold:#d9b66f;--goldlight:#f2dfae;--cream:#f7f2e8;--ink:#1d3428;--muted:#b8c9bd;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'DM Sans',Arial,sans-serif}body{color:#fff;background:radial-gradient(ellipse at 50% -10%,#315b43 0,#1c402f 38%,#10271f 78%);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{height:76px;max-width:1120px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:#f8f2e5;text-decoration:none;font-size:11px;letter-spacing:2px;font-weight:800}.brand b{font-size:26px;color:var(--gold)}.edition{font-size:10px;letter-spacing:1.8px;color:#dce7dc;border:1px solid var(--line);padding:9px 13px;border-radius:30px}
+main{width:min(960px,calc(100% - 32px));margin:0 auto;min-height:calc(100vh - 130px)}.screen{padding:54px 0 42px}
+.hero{text-align:center;padding:18px 10px 35px}.kicker,.eyebrow{font-size:10px;font-weight:800;letter-spacing:2.2px;color:var(--gold);text-transform:uppercase}.hero h1,.page-title,.challenge-title,.finish-title{font-family:'Playfair Display',Georgia,serif}.hero h1{font-size:clamp(48px,8vw,78px);line-height:1.02;letter-spacing:-1.5px;margin:18px 0}.hero h1 em{color:var(--goldlight);font-style:normal}.hero p{color:#c5d3c9;max-width:470px;margin:0 auto;line-height:1.7;font-size:14px}.sparkles{margin-top:24px;color:var(--gold);letter-spacing:10px}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:790px;margin:auto}.card{padding:27px;border-radius:17px;border:1px solid rgba(255,255,255,.17);background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045));box-shadow:0 22px 60px #0002}.card-icon{font-size:25px;color:var(--gold);margin-bottom:13px}.card h2{font-size:22px;margin:9px 0}.card p{font-size:13px;line-height:1.6;color:#c0cec4;min-height:40px;margin:0 0 18px}
+label{display:block;color:#dce5dc;font-size:11px;font-weight:700;margin:13px 0 7px}input{display:block;width:100%;padding:13px 14px;border:1px solid #ffffff30;border-radius:8px;background:#0c211b;color:#fff;outline:none;font-size:14px}input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9b66f22}input::placeholder{color:#7f9588}.code{text-transform:uppercase;letter-spacing:4px}
+.btn{border:0;border-radius:8px;padding:13px 17px;font-size:12px;font-weight:800;letter-spacing:.2px;display:inline-flex;align-items:center;justify-content:center;gap:16px;transition:.15s}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn-cream{background:var(--cream);color:#17382b;width:100%;margin-top:19px}.btn-gold{background:linear-gradient(135deg,#f0d99f,#c69c50);color:#1b3024}.btn-outline{background:transparent;color:#f6ebd1;border:1px solid #d9b66f99}.btn span{font-size:17px}.alert{min-height:22px;text-align:center;color:#ffd0b9;font-size:13px;margin:15px 0 0}.tiny-footer{text-align:center;color:#789080;font-size:9px;letter-spacing:2px;margin-top:25px}
+.topline{display:flex;justify-content:space-between;align-items:center}.status-pill{font-size:10px;letter-spacing:1px;padding:9px 13px;border:1px solid var(--line);border-radius:30px;color:#dce8de}.status-pill i{display:inline-block;width:7px;height:7px;background:#8bc98f;border-radius:50%;margin-right:7px}
+.room-code-box{margin:20px 0 32px;padding:22px 25px;border:1px solid #d9b66f66;background:#ffffff0a;border-radius:14px;display:flex;justify-content:space-between;align-items:center}.room-code{font-size:36px;letter-spacing:8px;color:var(--goldlight);font-weight:800;margin-top:5px}
+.page-title{font-size:clamp(32px,5vw,43px);margin:0 0 5px}.sub{color:#c0cec4;margin:0 0 22px;font-size:14px}.roster{padding:22px 24px}.roster-head{display:flex;justify-content:space-between;align-items:center}.roster h2{font-size:18px;margin:0}.count{background:var(--gold);color:#203426;padding:5px 11px;border-radius:30px;font-weight:800;font-size:12px}.players{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.players li{background:#ffffff0d;border:1px solid #ffffff12;padding:11px 13px;border-radius:8px;font-size:13px}.host-actions{margin-top:22px;display:flex;gap:11px;align-items:center;flex-wrap:wrap}.host-actions p{width:100%;font-size:13px;color:#c0cec4;margin:0}.wait{font-size:13px;color:#c0cec4;margin-top:22px}.link{border:0;background:none;color:#b1c3b5;padding:5px 0;margin-top:24px;font-size:12px;font-weight:700}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:14px}.room-label{font-size:12px;color:#c3d2c8;margin-top:6px;letter-spacing:1px}.room-label b{color:var(--goldlight);letter-spacing:3px}.stage-tag{padding:10px 14px;border:1px solid #d9b66f77;border-radius:30px;color:var(--goldlight);font-size:10px;font-weight:800;letter-spacing:1.3px;white-space:nowrap}
+.progress{height:4px;background:#ffffff20;border-radius:20px;margin:22px 0 25px;overflow:hidden}.progress div{height:100%;background:var(--gold);transition:width .3s}
+.challenge{position:relative;background:var(--cream);color:var(--ink);border-radius:17px;padding:clamp(25px,5vw,42px);min-height:260px;box-shadow:0 22px 55px #0002;overflow:hidden}.ornament{position:absolute;right:25px;top:10px;color:#c49d5555;font-size:50px}.challenge .eyebrow{color:#987638}.challenge-title{font-size:clamp(31px,5vw,46px);line-height:1.1;margin:13px 0 20px;color:#173c2b}.player-text{font-size:16px;line-height:1.85;white-space:pre-wrap;max-width:720px}.admin-private{margin-top:28px;padding-top:20px;border-top:1px dashed #c6b78f}.private-heading{font-size:10px;font-weight:900;letter-spacing:1.2px;color:#986c2c;margin-bottom:13px}.private-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.private-box{background:#eee7d7;padding:14px;border-radius:9px;font-size:13px;line-height:1.6}.private-box strong{display:block;color:#31523d;margin-bottom:5px}.private-box ul,.private-box ol{padding-left:20px;margin:5px 0}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px}.game-bottom p{font-size:13px;color:#c3d2c8;margin:5px 0}.game-bottom .host-actions{margin:0;justify-content:flex-end}.game-bottom .host-actions p{display:none}
+.finish{text-align:center;padding-top:90px}.finish-star{font-size:58px;color:var(--gold)}.finish-title{font-size:clamp(44px,7vw,62px);margin:16px 0}.finish p{max-width:440px;margin:0 auto;color:#c3d2c8;line-height:1.7}.garland{color:var(--goldlight);letter-spacing:5px;margin:30px 0}
+footer{text-align:center;color:#718b7b;font-size:9px;letter-spacing:2px;padding:18px 10px 26px}
+.feature-panel{margin-top:18px;padding:22px 24px}.feature-panel h2{font-size:18px;margin:0 0 8px}.feature-panel .muted{font-size:12px;color:#c0cec4;line-height:1.6}.upload-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.track-list{display:grid;gap:8px;margin-top:14px}.track-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:#ffffff0c;border:1px solid #ffffff15;border-radius:8px;font-size:12px}.track-item small{color:#b9c9bd}.leaderboard{margin-top:18px}.leaderboard-row{display:grid;grid-template-columns:38px 1fr 60px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff16;font-size:13px}.leaderboard-row:last-child{border:0}.rank{color:var(--gold);font-weight:900}.score{color:var(--goldlight);font-weight:900;text-align:right}.music-box{margin-top:22px;padding:20px;background:#eae3d3;border-radius:12px;color:#1d3428}.music-box h3{margin:0 0 8px;font-size:17px}.music-box audio{width:100%;margin:12px 0}.music-box input{background:#fff;color:#183729;border-color:#d4c8ae}.music-box label{color:#31523d}.music-admin{margin-top:15px;padding-top:14px;border-top:1px dashed #c6b78f}.answer-list{display:grid;gap:8px;margin-top:12px}.answer-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;background:#eee7d7;padding:10px;border-radius:8px;font-size:12px}.answer-row input{max-width:75px;padding:8px;background:#fff;color:#17382b;border-color:#d4c8ae}.score-panel{margin-top:18px;padding:22px 24px}.score-entry{display:grid;grid-template-columns:1fr 90px auto;gap:9px;align-items:center;margin-top:10px}.score-entry input{padding:10px}.score-entry span{font-size:13px}.score-note{font-size:11px;color:#c0cec4;margin-top:10px;line-height:1.5}
+@media(max-width:650px){header{height:66px;padding:0 16px}.brand{font-size:9px;letter-spacing:1.2px}.edition{font-size:8px;padding:8px}.screen{padding:30px 0}.hero{padding:12px 8px 27px}.entry-grid{grid-template-columns:1fr}.card{padding:22px}.card p{min-height:0}.room-code-box{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}.room-code{font-size:30px}.players{grid-template-columns:1fr}.game-head{align-items:flex-start;flex-direction:column}.challenge{padding:23px}.private-grid{grid-template-columns:1fr}.game-bottom{align-items:flex-start;flex-direction:column}.game-bottom .host-actions{justify-content:flex-start}.finish{padding-top:60px}.upload-row{grid-template-columns:1fr}.score-entry{grid-template-columns:1fr 75px}.score-entry button{grid-column:1/-1}.answer-row{grid-template-columns:1fr auto}.answer-row input{grid-column:1/-1;max-width:none}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#"><b>✦</b><span>LE GRAND TOURNOI <span style="color:#d9b66f">DE NOËL</span></span></a><div class="edition">ÉDITION 2026</div></header>
+<main>
+<section id="home" class="screen">
+ <div class="hero"><div class="kicker">✧ &nbsp; LE RENDEZ-VOUS DES FÊTES &nbsp; ✧</div><h1>Que les <em>défis</em><br>commencent.</h1><p>Réunis ton équipe, relève les épreuves et découvre qui sera le champion de Noël.</p><div class="sparkles">✳　✧　❄　✧　✳</div></div>
+ <div class="entry-grid">
+  <form id="joinForm" class="card"><div class="card-icon">♧</div><div class="eyebrow">TU AS UN CODE ?</div><h2>Rejoindre la partie</h2><p>Entre ton prénom et le code communiqué par l'organisateur.</p><label for="playerName">Ton prénom</label><input id="playerName" maxlength="24" required placeholder="Ex. Alex"><label for="joinCode">Code de la partie</label><input id="joinCode" class="code" maxlength="8" required placeholder="A7K9Q2"><button class="btn btn-cream" type="submit">Rejoindre la partie <span>→</span></button></form>
+  <form id="hostForm" class="card"><div class="card-icon">♛</div><div class="eyebrow">TU ORGANISES LE TOURNOI ?</div><h2>Créer une partie</h2><p>Lance une nouvelle salle et garde le contrôle du déroulement des épreuves.</p><label for="hostName">Ton prénom</label><input id="hostName" maxlength="24" required placeholder="Ex. Organisateur"><button class="btn btn-gold" type="submit" style="width:100%;margin-top:19px">Créer ma partie <span>→</span></button></form>
+ </div><p id="homeMessage" class="alert" role="alert"></p><div class="tiny-footer">FAIT AVEC ✦ POUR UN NOËL INOUBLIABLE</div>
+</section>
+<section id="lobby" class="screen hidden">
+ <div class="topline"><div class="eyebrow">LA SALLE EST OUVERTE</div><div class="status-pill"><i></i> EN ATTENTE</div></div>
+ <div class="room-code-box"><div><div class="eyebrow">CODE À PARTAGER</div><div id="roomCodeDisplay" class="room-code">------</div></div><button id="copyCode" class="btn btn-outline">Copier le code</button></div>
+ <h1 class="page-title">Les participants arrivent…</h1><p class="sub">Partage le code pour inviter tout le monde.</p>
+ <div class="card roster"><div class="roster-head"><h2>Les joueurs</h2><span id="playerCount" class="count">0</span></div><ul id="playerList" class="players"></ul></div>
+ <div id="musicUploadPanel" class="card feature-panel hidden"><div class="eyebrow">ÉPREUVE MUSICALE</div><h2>Blind test préparé</h2><p class="muted">Les extraits MP3 sont déjà dans le dossier <strong>audio</strong> du site. Tu n’as rien à téléverser pendant le tournoi : tu peux organiser depuis ton téléphone ou ton Chromebook.</p><div id="hostTrackList" class="track-list"></div></div>
+ <div class="card feature-panel leaderboard"><div class="roster-head"><h2>🏆 Classement général</h2><span class="count">EN DIRECT</span></div><div id="lobbyLeaderboard"></div></div>
+ <div id="hostLobbyControls" class="host-actions hidden"><p>Tout le monde est là ? Le tournoi peut commencer.</p><button id="startGame" class="btn btn-gold">Lancer le tournoi <span>→</span></button></div>
+ <p id="playerLobbyWait" class="wait hidden">Tu es dans la salle. L'organisateur lancera bientôt le tournoi.</p><button id="leaveRoom" class="link">← Quitter la salle</button>
+</section>
+<section id="game" class="screen hidden">
+ <div class="game-head"><div><div class="eyebrow">LE GRAND TOURNOI DE NOËL</div><div class="room-label">SALLE <b id="gameCode">------</b></div></div><div id="stageCount" class="stage-tag">ÉPREUVE 1 / 5</div></div>
+ <div class="progress"><div id="progressBar"></div></div>
+ <article class="challenge"><div class="ornament">✳</div><div class="eyebrow">ÉPREUVE EN COURS</div><h1 id="challengeTitle" class="challenge-title">En attente…</h1><div id="challengeContent" class="player-text"></div>
+  <div id="hostPrivate" class="admin-private hidden"><div class="private-heading">♜ &nbsp; PANNEAU ORGANISATEUR — VISIBLE UNIQUEMENT ICI</div><div id="hostPrivateContent"></div></div>
+ </article>
+ <section id="musicPanel" class="music-box hidden"><div class="eyebrow" style="color:#987638">BLIND TEST</div><h3 id="musicHeading">Extrait musical</h3><p id="musicInstructions" style="font-size:13px;line-height:1.6">Écoute l'extrait et inscris le titre de la chanson.</p><div id="musicAudioArea"></div><div id="playerAnswerArea" class="hidden"><label for="songGuess">Ta réponse</label><input id="songGuess" placeholder="Écris le titre de la chanson"><button id="sendGuess" class="btn btn-gold" style="margin-top:10px">Envoyer ma réponse</button><p id="guessStatus" class="score-note"></p></div><div id="hostMusicControls" class="music-admin hidden"><label for="trackSelect">Choisir un extrait</label><select id="trackSelect" style="width:100%;padding:12px;border-radius:8px;background:#fff;color:#17382b;border:1px solid #d4c8ae"></select><button id="launchTrack" class="btn btn-gold" style="margin-top:10px">Lancer cet extrait</button><div id="hostAnswers" class="answer-list"></div></div></section>
+ <section id="scorePanel" class="card score-panel"><div class="roster-head"><h2>🏆 Classement général</h2><span class="count">EN DIRECT</span></div><div id="gameLeaderboard"></div><div id="scoreControls" class="hidden"></div></section>
+ <div class="game-bottom"><div><div class="eyebrow">STATUT</div><p id="gameStatus">La partie est en cours.</p></div><div id="hostGameControls" class="host-actions hidden"><button id="nextStage" class="btn btn-gold">Épreuve suivante <span>→</span></button><button id="endGame" class="btn btn-outline">Terminer</button></div><p id="playerWait" class="wait hidden">Concentre-toi sur le défi ! L'organisateur passera à la suite.</p></div>
+ <button id="leaveGame" class="link">← Quitter la partie</button>
+</section>
+<section id="finished" class="screen finish hidden"><div class="finish-star">✦</div><div class="eyebrow">FIN DU TOURNOI</div><h1 class="finish-title">Bravo à tous !</h1><p>Les défis sont terminés. Merci d'avoir fait partie de la magie de Noël.</p><div class="garland">✧　❄　✧　🎄　✧　❄　✧</div><button id="backHome" class="btn btn-gold">Retour à l'accueil</button></section>
+</main><footer>✦ LE GRAND TOURNOI DE NOËL · 2026 ✦</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { getDatabase, ref, set, get, update, onValue, push, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+/* 1) COLLE ICI LA CONFIGURATION DE TON APPLICATION WEB FIREBASE. */
+const firebaseConfig = {
+  apiKey: "AIzaSyBD5MIzyElchBEFWQKKcpECvTNqUQWeDCw",
+  authDomain: "jeu-noel-4abf0.firebaseapp.com",
+  databaseURL: "https://jeu-noel-4abf0-default-rtdb.firebaseio.com",
+  projectId: "jeu-noel-4abf0",
+  storageBucket: "jeu-noel-4abf0.firebasestorage.app",
+  messagingSenderId: "866078065990",
+  appId: "1:866078065990:web:f2728dba485c7d1f2c1147"
+};
+
+/* 2) MODIFIE LES ÉPREUVES ICI.
+   joueurs = texte montré aux participants.
+   materiel / preparation / notes = réservés à l'organisateur.
+   L'ordre dans cette liste détermine l'ordre du tournoi. */
+const epreuves = [
+ {titre:"1 souffle, 0 flammes",modePoints:"host",joueurs:"Chacun son tour, souffle du plus fort que tu peux avec une seule respiration. Le joueur qui éteint le plus de bougies gagne !",materiel:["25 chandelles","Briquet"],preparation:["Placer les chandelles une derrière l'autre afin de faire une grande ligne."],notes:"Surveiller les flammes et garder de l'eau à proximité."},
+ {titre:"Bataille de grelots",modePoints:"host",joueurs:"Chaque participant s’équipe d’une cuillère et d’un grelot. Tout le monde met son grelot sur la cuillère. Les joueurs doivent être le dernier survivant (avec le grelot dans leur cuillère). Les participants peuvent s’attaquer (faire tomber le grelot de l’autre) tout en restant en jeu. On ne court pas. On reste tous sur le même étage. ",materiel:["Grelots","Cuillères en plastique"],preparation:["Chaque participant s’équipe d’une cuillère et d’un grelot. Tout le monde met son grelot sur la cuillère."],notes:"Surveiller les tricheurs."},
+ {titre:"Coupe de vin",modePoints:"host",joueurs:"À tour de rôle, déroule doucement le rouleau de papier pour rapprocher la coupe. Quand le papier cède, récupère le cadeau le plus proche de la coupe !",materiel:["Coupe de vin","Rouleau de papier toilette","Petits cadeaux"],preparation:["Remplir le ⅛ de la coupe.","Dérouler le papier toilette à longueur de table.","Placer la coupe sur le bout du papier."],notes:"Utiliser une coupe stable et une petite quantité de liquide."},
+ {titre:"Bonds ping-pong",modePoints:"player",joueurs:"Divisez-vous en au moins deux équipes. À tour de rôle, lancez la balle et tentez d'obtenir un nombre de bonds correspondant à l'un des papiers encore disponibles. Retirez le papier correspondant. Additionnez les nombres jusqu'à ce qu'il n'y ait plus de papier possible.",materiel:["Balle de ping-pong","Papiers numérotés","Crayon"],preparation:["Diviser le groupe en 2 équipes minimum.","Placer dix papiers numérotés de 1 à 10."],notes:"Préparer les papiers numérotés de 1 à 10."},
+ {titre:"Lutins du chaos",modePoints:"host",joueurs:"Le communicateur pige une carte commande et donne les ordres au joueur qui doit emballer le cadeau.nTemps : 2 minutes. Changez les rôles après 1 minute.nChaque cadeau est évalué sur la propreté (/2) et le contenu (/3). Ajoutez 1 point par carte de commande exécutée.",materiel:["Cartes de commande","Ruban","Choux","Ruban adhésif","Papier d'emballage","Ciseaux","Petit objet imprimé en 3D"],preparation:["Disposer les petits objets en désordre.","Disposer les outils proprement."],notes:"Additionner les points de tous les cadeaux à la fin.",modePoints:"host"},
+ {titre:"Blind test musical",joueurs:"Écoute attentivement chaque extrait musical. Écris le titre de la chanson sur ton téléphone et valide ta réponse. L'organisateur annoncera les points après chaque extrait.",materiel:["Fichiers MP3 préparés dans le dossier audio/","Téléphones des participants"],preparation:["Ajouter les fichiers MP3 au dossier audio/ du site.","Déclarer chaque chanson dans blindTestTracks dans index.html."],notes:"Accepter les variantes raisonnables du titre. Attribuer les points manuellement après vérification.",modePoints:"host",type:"blindtest"}
+];
+
+/* 3) LISTE DES CHANSONS DU BLIND TEST.
+   Dépose chaque MP3 dans le dossier audio/ à côté de index.html.
+   Ajoute une ligne par chanson : id unique, titre secret et chemin du MP3.
+   Exemple : {id:"extrait-01", titre:"Titre — Artiste", fichier:"audio/extrait-01.mp3"}
+*/
+const blindTestTracks = [
+  {id:"extrait-01", titre:"Santa Claus is Coming to Town - Mariah Carey", fichier:"audio/Santa Claus Is Coming To Town.mp3"},
+  {id:"extrait-02", titre:"All I Want for Christmas - Mariah Carey", fichier:"audio/All_I_Want_for_Christmas.mp3"},
+  {id:"extrait-03", titre:"Jingle Bell - Frank Sierra", fichier:"audio/Jingle_Bell.mp3"},
+  {id:"extrait-04", titre:"Feliz Navidad - José Feliciano", fichier:"audio/Feliz-Navidad.mp3"},
+  {id:"extrait-05", titre:"Last Christmas - Wham!", fichier:"audio/Last Christmas.mp3"}
+];
+
+const $=id=>document.getElementById(id), screens=["home","lobby","game","finished"];
+let db=null,roomCode=null,playerId=null,isHost=false,roomListener=null,currentRoom=null,hostToken=null;
+function show(name){screens.forEach(s=>$(s).classList.toggle("hidden",s!==name));}
+function say(t){$("homeMessage").textContent=t;}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase();}
+function list(items){return Array.isArray(items)&&items.length?`<ul>${items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"<p>Non précisé.</p>";}
+function scoreRows(){
+ const players=currentRoom?.players||{},scores=currentRoom?.scores||{};
+ return Object.entries(players).map(([id,p])=>({id,name:p.name||"Joueur",points:Number(scores[id]?.total)||0})).sort((a,b)=>b.points-a.points||a.name.localeCompare(b.name));
+}
+function leaderboardHTML(){const rows=scoreRows();return rows.length?rows.map((p,i)=>`<div class="leaderboard-row"><span class="rank">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</span><strong>${esc(p.name)}</strong><span class="score">${p.points} pts</span></div>`).join(""):`<p class="score-note">Les points apparaîtront ici dès la première épreuve.</p>`;}
+function renderLeaderboard(){const h=leaderboardHTML();if($("lobbyLeaderboard"))$("lobbyLeaderboard").innerHTML=h;if($("gameLeaderboard"))$("gameLeaderboard").innerHTML=h;}
+async function addPoints(id,pts,reason){requireHost();const old=Number(currentRoom.scores?.[id]?.total)||0;await update(ref(db,`rooms/${roomCode}/scores/${id}`),{total:old+pts,lastAward:pts,lastReason:reason,lastStage:Number(currentRoom.stage)});}
+function getBlindTrack(id){return blindTestTracks.find(t=>t.id===id)||null;}
+function renderScoring(ch){
+ const box=$("scoreControls");box.innerHTML="";box.classList.add("hidden");const mode=ch.modePoints||"host";
+ if(mode==="host"&&isHost){box.classList.remove("hidden");box.innerHTML=`<div class="eyebrow">POINTAGE ORGANISATEUR</div><p class="score-note">Entre les points gagnés par chaque participant. Le classement sera mis à jour automatiquement.</p>${scoreRows().map(p=>`<div class="score-entry"><span>${esc(p.name)}</span><input type="number" min="0" step="1" id="pts_${p.id}" placeholder="Points"><button class="btn btn-outline" data-score="${p.id}">Ajouter</button></div>`).join("")}`;box.querySelectorAll("[data-score]").forEach(b=>b.onclick=async()=>{try{const id=b.dataset.score,pts=Math.max(0,Number($("pts_"+id).value)||0);await addPoints(id,pts,"Organisateur");$("pts_"+id).value="";}catch(e){alert(e.message);}});}
+ if(mode==="player"){box.classList.remove("hidden");if(isHost){const pending=Object.entries(currentRoom.submittedScores||{}).filter(([_,v])=>Number(v.stage)===Number(currentRoom.stage)&&!v.approved);box.innerHTML=`<div class="eyebrow">VALIDATION DES POINTS</div><p class="score-note">Les joueurs peuvent proposer leur résultat. Valide les points ci-dessous.</p>${pending.map(([id,v])=>`<div class="score-entry"><span>${esc(currentRoom.players?.[id]?.name||"Joueur")} : ${Number(v.points)||0} pts proposés</span><button class="btn btn-gold" data-approve="${id}">Valider</button></div>`).join("")||`<p class="score-note">Aucun résultat à valider pour le moment.</p>`}`;box.querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{const id=b.dataset.approve,v=currentRoom.submittedScores?.[id];if(v&&!v.approved){await addPoints(id,Number(v.points)||0,"Résultat joueur validé");await update(ref(db,`rooms/${roomCode}/submittedScores/${id}`),{approved:true});}});}else{box.innerHTML=`<div class="eyebrow">ENTRER MON RÉSULTAT</div><p class="score-note">Entre ton résultat. L'organisateur devra le valider avant son ajout au classement.</p><div class="score-entry"><input id="myScore" type="number" min="0" step="1" placeholder="Mes points"><button id="submitMyScore" class="btn btn-gold">Soumettre</button></div><p id="myScoreStatus" class="score-note"></p>`;$("submitMyScore").onclick=async()=>{const pts=Math.max(0,Number($("myScore").value)||0);await set(ref(db,`rooms/${roomCode}/submittedScores/${playerId}`),{points:pts,stage:Number(currentRoom.stage),approved:false});$("myScoreStatus").textContent="Résultat envoyé pour validation.";};}}
+ if(mode==="auto"){box.classList.remove("hidden");if(isHost){box.innerHTML=`<div class="eyebrow">POINTAGE AUTOMATIQUE</div><p class="score-note">Les réponses sont comparées à la propriété <code>reponseAuto</code> de cette épreuve. Chaque bonne réponse vaut <strong>${Number(ch.pointsAuto)||1} point(s)</strong>.</p>`;}else{box.innerHTML=`<div class="eyebrow">RÉPONSE AUTOMATIQUE</div><p class="score-note">Entre ta réponse. Le site la vérifiera automatiquement.</p><div class="score-entry"><input id="autoAnswer" placeholder="Ta réponse"><button id="sendAutoAnswer" class="btn btn-gold">Valider</button></div><p id="autoAnswerStatus" class="score-note"></p>`;$("sendAutoAnswer").onclick=async()=>{const answer=$("autoAnswer").value.trim(),expected=String(ch.reponseAuto||"").trim().toLocaleLowerCase("fr");if(!answer)return;const already=currentRoom.autoAnswers?.[playerId]?.stage===Number(currentRoom.stage);if(already){$("autoAnswerStatus").textContent="Tu as déjà répondu à cette épreuve.";return;}const correct=!!expected&&answer.toLocaleLowerCase("fr").replace(/\s+/g," ")===expected.replace(/\s+/g," ");const pts=correct?(Number(ch.pointsAuto)||1):0;await set(ref(db,`rooms/${roomCode}/autoAnswers/${playerId}`),{answer,correct,points:pts,stage:Number(currentRoom.stage),submittedAt:Date.now()});if(pts>0){const old=Number(currentRoom.scores?.[playerId]?.total)||0;await update(ref(db,`rooms/${roomCode}/scores/${playerId}`),{total:old+pts,lastAward:pts,lastReason:"Réponse automatique correcte",lastStage:Number(currentRoom.stage)});}$("autoAnswerStatus").textContent=correct?`Bonne réponse ! +${pts} point(s).`:`Réponse enregistrée. 0 point.`;$("sendAutoAnswer").disabled=true;};}}
+}
+function renderMusic(ch){
+ const active=ch.type==="blindtest";$("musicPanel").classList.toggle("hidden",!active);if(!active)return;
+ const launched=currentRoom.currentSong||null;
+ $("hostMusicControls").classList.toggle("hidden",!isHost);$("playerAnswerArea").classList.toggle("hidden",isHost||!launched);
+ $("musicHeading").textContent=launched?`Extrait ${launched.number||""}`:"En attente du prochain extrait";
+ $("musicInstructions").textContent=launched?"Écoute l'extrait puis écris le titre de la chanson.":"L'organisateur prépare le prochain extrait.";
+ $("musicAudioArea").innerHTML=launched?`<audio controls preload="none" src="${esc(launched.url)}"></audio>`:"";
+ if(isHost){
+  const sel=$("trackSelect");
+  sel.innerHTML=blindTestTracks.map((t,i)=>`<option value="${esc(t.id)}">Extrait ${i+1} — ${esc(t.titre)}</option>`).join("")||`<option value="">Aucun MP3 configuré dans le code</option>`;
+  $("launchTrack").disabled=!blindTestTracks.length;
+  const guesses=currentRoom.guesses||{},entries=Object.entries(guesses).filter(([_,g])=>g.songId===launched?.id);
+  $("hostAnswers").innerHTML=entries.length?entries.map(([id,g])=>`<div class="answer-row"><span><strong>${esc(currentRoom.players?.[id]?.name||"Joueur")}</strong><br>${esc(g.answer)}</span><input type="number" min="0" max="5" value="${Number(g.points)||0}" id="guesspts_${id}" aria-label="Points"><button class="btn btn-gold" data-guess-award="${id}">Valider</button></div>`).join(""):`<p class="score-note">Les réponses des participants apparaîtront ici.</p>`;
+  $("hostAnswers").querySelectorAll("[data-guess-award]").forEach(b=>b.onclick=async()=>{try{const id=b.dataset.guessAward,pts=Math.max(0,Number($("guesspts_"+id).value)||0),g=currentRoom.guesses?.[id];if(g&&!g.awarded){await addPoints(id,pts,"Blind test — réponse validée");await update(ref(db,`rooms/${roomCode}/guesses/${id}`),{awarded:true,points:pts});}}catch(e){alert(e.message);}});
+ }else if(launched){const old=currentRoom.guesses?.[playerId];$("guessStatus").textContent=old?.songId===launched.id?"Réponse déjà envoyée pour cet extrait.":"";$("sendGuess").disabled=old?.songId===launched.id;}
+}
+function renderChallenge(ch){
+ $("challengeTitle").textContent=ch.titre||"Épreuve";
+ $("challengeContent").textContent=ch.joueurs||"";
+ $("hostPrivateContent").innerHTML=`<div class="private-grid"><div class="private-box"><strong>Matériel</strong>${list(ch.materiel)}</div><div class="private-box"><strong>Mise en place</strong>${list(ch.preparation)}</div><div class="private-box"><strong>Notes privées</strong><p>${esc(ch.notes||"Aucune note.")}</p></div></div>`;
+}
+function render(){
+ if(!currentRoom)return;
+ const players=Object.values(currentRoom.players||{});
+ $("roomCodeDisplay").textContent=roomCode;$("gameCode").textContent=roomCode;$("playerCount").textContent=players.length;
+ $("playerList").innerHTML=players.map(p=>`<li>${esc(p.name)}${p.host?" · ORGANISATEUR":""}</li>`).join("");
+ renderLeaderboard();$("musicUploadPanel").classList.toggle("hidden",!isHost);
+ if(isHost){$("hostTrackList").innerHTML=blindTestTracks.map((t,i)=>`<div class="track-item"><span>Extrait ${i+1} · ${esc(t.titre)}</span><small>${esc(t.fichier)}</small></div>`).join("")||`<p class="score-note">Aucun MP3 configuré. Ajoute tes chansons dans la constante blindTestTracks du code.</p>`;}
+ $("hostLobbyControls").classList.toggle("hidden",!isHost);$("playerLobbyWait").classList.toggle("hidden",isHost);
+ $("hostGameControls").classList.toggle("hidden",!isHost);$("playerWait").classList.toggle("hidden",isHost);
+ if(currentRoom.status==="lobby"){show("lobby");return;}
+ if(currentRoom.status==="playing"){
+  const i=Number(currentRoom.stage)||0,ch=epreuves[i];if(!ch){show("finished");return;}
+  $("stageCount").textContent=`ÉPREUVE ${i+1} / ${epreuves.length}`;$("progressBar").style.width=`${(i+1)/epreuves.length*100}%`;
+  renderChallenge(ch);$("hostPrivate").classList.toggle("hidden",!isHost);renderMusic(ch);renderScoring(ch);renderLeaderboard();
+  $("gameStatus").textContent=`${players.length} participant(s) · Épreuve ${i+1} sur ${epreuves.length}`;
+  $("nextStage").innerHTML=i===epreuves.length-1?"Terminer le tournoi ✓":"Épreuve suivante <span>→</span>";
+  show("game");return;
+ }
+ if(currentRoom.status==="finished")show("finished");
+}
+function attach(codeValue,id,host){
+ roomCode=codeValue;playerId=id;isHost=host;if(roomListener)roomListener();
+ roomListener=onValue(ref(db,`rooms/${roomCode}`),snap=>{
+  if(!snap.exists()){cleanup();say("La partie n'existe plus.");return;}
+  currentRoom=snap.val();isHost=Boolean(host&&hostToken&&currentRoom.hostToken===hostToken);render();
+ },err=>say("Erreur de lecture Firebase : "+err.message));
+}
+function cleanup(){if(roomListener)roomListener();roomListener=null;roomCode=null;playerId=null;currentRoom=null;isHost=false;hostToken=null;show("home");}
+async function createRoom(name){
+ let c=code(),tries=0;while((await get(ref(db,`rooms/${c}`))).exists()&&tries++<10)c=code();
+ const token=crypto.randomUUID(),id=push(ref(db,`rooms/${c}/players`)).key;
+ await set(ref(db,`rooms/${c}`),{status:"lobby",stage:0,createdAt:Date.now(),hostName:name,hostToken:token,players:{[id]:{name,joinedAt:Date.now(),host:true}},scores:{},tracks:{},guesses:{}});
+ hostToken=token;sessionStorage.setItem("tournoiHostToken",token);attach(c,id,true);
+}
+async function joinRoom(name,c){
+ const snap=await get(ref(db,`rooms/${c}`));if(!snap.exists())throw Error("Aucune partie ne correspond à ce code.");
+ if(snap.val().status!=="lobby")throw Error("Cette partie a déjà commencé.");
+ const id=push(ref(db,`rooms/${c}/players`)).key;await set(ref(db,`rooms/${c}/players/${id}`),{name,joinedAt:Date.now(),host:false});attach(c,id,false);
+}
+function requireHost(){if(!isHost||!roomCode)throw Error("Cette action est réservée à l'organisateur.");}
+$("hostForm").addEventListener("submit",async e=>{e.preventDefault();say("");try{await createRoom($("hostName").value.trim());}catch(err){say("Création impossible : "+err.message);}});
+$("joinForm").addEventListener("submit",async e=>{e.preventDefault();say("");try{await joinRoom($("playerName").value.trim(),$("joinCode").value.trim().toUpperCase());}catch(err){say(err.message);}});
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);$("copyCode").textContent="Code copié ✓";}catch{$("copyCode").textContent=roomCode;}};
+$("startGame").onclick=async()=>{try{requireHost();await update(ref(db,`rooms/${roomCode}`),{status:"playing",stage:0});}catch(e){alert(e.message);}};
+$("nextStage").onclick=async()=>{try{requireHost();const n=(Number(currentRoom.stage)||0)+1;if(n>=epreuves.length)await update(ref(db,`rooms/${roomCode}`),{status:"finished"});else await update(ref(db,`rooms/${roomCode}`),{stage:n});}catch(e){alert(e.message);}};
+$("endGame").onclick=async()=>{try{requireHost();await update(ref(db,`rooms/${roomCode}`),{status:"finished"});}catch(e){alert(e.message);}};
+async function leave(){if(roomCode&&playerId){try{await remove(ref(db,`rooms/${roomCode}/players/${playerId}`));}catch{}}sessionStorage.removeItem("tournoiHostToken");cleanup();}
+$("leaveRoom").onclick=leave;$("leaveGame").onclick=leave;$("backHome").onclick=leave;
+
+$("launchTrack").onclick=async()=>{try{requireHost();const id=$("trackSelect").value,t=getBlindTrack(id);if(!t)throw Error("Aucun MP3 configuré. Ajoute les chansons dans blindTestTracks dans index.html.");await update(ref(db,`rooms/${roomCode}`),{currentSong:{id,url:t.fichier,number:blindTestTracks.findIndex(x=>x.id===id)+1,startedAt:Date.now()}});await remove(ref(db,`rooms/${roomCode}/guesses`));}catch(e){alert(e.message);}};
+$("sendGuess").onclick=async()=>{const answer=$("songGuess").value.trim();if(!answer)return;try{await set(ref(db,`rooms/${roomCode}/guesses/${playerId}`),{songId:currentRoom.currentSong?.id||"",answer,submittedAt:Date.now(),points:0,awarded:false});$("guessStatus").textContent="Réponse envoyée ! Attends la correction de l'organisateur.";$("sendGuess").disabled=true;}catch(e){$("guessStatus").textContent="Impossible d'envoyer la réponse : "+e.message;}};
+
+const configured=firebaseConfig.apiKey!=="REMPLACE_MOI"&&firebaseConfig.databaseURL!=="REMPLACE_MOI";
+if(!configured){
+ say("Firebase n'est pas encore configuré. Dans le code, remplace les valeurs REMPLACE_MOI par la configuration de ton application Web Firebase.");
+ $("hostForm").querySelector("button").disabled=true;$("joinForm").querySelector("button").disabled=true;
+}else{
+ try{const app=initializeApp(firebaseConfig);db=getDatabase(app);}
+ catch(err){say("Erreur Firebase : "+err.message);}
+}
+</script>
+</body></html>
