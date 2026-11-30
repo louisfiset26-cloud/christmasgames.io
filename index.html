@@ -988,6 +988,39 @@
         max-width: none
       }
     }
+
+    .extra-tools {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .tool-card {padding:20px 22px}
+    .tool-card h2 {margin:0 0 8px;font-size:18px}
+    .tool-card .muted {font-size:12px;color:#c0cec4;line-height:1.6}
+    .wheel-display {min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:23px;font-weight:900;color:var(--goldlight);padding:12px;border-radius:10px;background:#ffffff0a;margin:12px 0}
+    .wheel-buttons {display:flex;gap:8px;flex-wrap:wrap}
+    .timer-display {font-size:clamp(38px,7vw,64px);font-weight:900;text-align:center;letter-spacing:2px;color:var(--goldlight);padding:12px 0}
+    .timer-controls {display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .timer-controls .btn {flex:1;min-width:90px}
+    .timer-presets {display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+    .timer-presets .btn {padding:8px 12px}
+    .history-list {max-height:260px;overflow:auto;display:grid;gap:7px;margin-top:12px}
+    .history-item {padding:9px 12px;background:#ffffff0b;border:1px solid #ffffff12;border-radius:8px;font-size:12px;line-height:1.5}
+    .history-item time {color:var(--gold);font-size:10px;margin-right:7px}
+    .prize-inputs {display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .prize-label {font-size:11px;color:var(--goldlight);font-weight:800}
+    .ceremony {margin-top:18px}
+    .ceremony-reveal {padding:24px;text-align:center;border:1px solid #d9b66f66;background:linear-gradient(145deg,#ffffff12,#ffffff05);border-radius:15px;margin-top:14px}
+    .ceremony-place {font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:900}
+    .ceremony-winner {font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,6vw,48px);margin:12px 0;color:var(--goldlight)}
+    .ceremony-gift {font-size:18px;color:#fff;margin:8px 0}
+    .celebrate {animation:celebratePop .65s ease both}
+    @keyframes celebratePop {0%{transform:scale(.6);opacity:0}65%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+    .prize-list {display:grid;gap:9px;margin:14px 0}
+    .prize-card {display:grid;grid-template-columns:50px 1fr;gap:10px;align-items:center;padding:12px;background:#ffffff0b;border-radius:10px}
+    .prize-medal {font-size:25px;text-align:center}
+    .prize-card strong {display:block;color:var(--goldlight);margin-bottom:3px}
+    .prize-card span {font-size:13px}
+    .table-timer {border:1px solid #d9b66f66;border-radius:15px;padding:14px 18px;background:#ffffff0a;text-align:center}
+    .table-timer .timer-display {padding:0;font-size:clamp(34px,5vw,52px)}
+    @media(max-width:650px){.extra-tools{grid-template-columns:1fr}.prize-inputs{grid-template-columns:1fr}.tool-card{padding:17px}}
+
   </style>
 </head>
 
@@ -1023,6 +1056,14 @@
         <button id="startGame" class="btn btn-gold" style="width:100%;margin-top:19px" disabled>Commencer le tournoi
           <span>→</span></button>
         <button id="resetSetup" class="btn btn-outline" style="width:100%;margin-top:10px">Effacer la liste</button>
+        <div class="card feature-panel" style="margin-top:18px;background:#ffffff0a">
+          <h2>🎁 Préparer les trois prix</h2><p class="muted">Les cadeaux seront associés automatiquement aux trois premiers du classement final.</p>
+          <div class="prize-inputs">
+            <div><div class="prize-label">🥇 1er prix</div><input id="prize1" placeholder="Nom du cadeau"></div>
+            <div><div class="prize-label">🥈 2e prix</div><input id="prize2" placeholder="Nom du cadeau"></div>
+            <div><div class="prize-label">🥉 3e prix</div><input id="prize3" placeholder="Nom du cadeau"></div>
+          </div>
+        </div>
         <button id="openTableSetup" class="btn btn-outline" style="width:100%;margin-top:16px">Utiliser cet appareil
           comme tableau</button>
       </div>
@@ -1050,6 +1091,8 @@
           <h1 id="tableStageTitle">En attente du tournoi…</h1>
           <p id="tableStageText"></p>
         </div>
+        <div id="tableTimerBox" class="table-timer hidden"><div class="eyebrow">⏱️ CHRONOMÈTRE</div><div id="tableTimerDisplay" class="timer-display">00:00</div></div>
+        <div id="tableWheelBox" class="table-timer hidden"><div class="eyebrow">🎡 ROUE DE SÉLECTION</div><div id="tableWheelDisplay" class="ceremony-winner">En cours…</div></div>
         <div class="table-score">
           <div class="roster-head">
             <h2>🏆 Classement général</h2><span class="count">EN DIRECT</span>
@@ -1119,6 +1162,24 @@
             temporaire</button>
         </div>
       </section>
+      <section class="extra-tools">
+        <div class="card tool-card">
+          <h2>🎡 Roue aléatoire</h2><p class="muted">Tire un participant au hasard.</p>
+          <div id="wheelDisplay" class="wheel-display">Prêt pour le tirage</div>
+          <div class="wheel-buttons"><button id="spinWheel" class="btn btn-gold">Faire tourner</button><button id="wheelReset" class="btn btn-outline">Réinitialiser</button></div>
+        </div>
+        <div class="card tool-card">
+          <h2>⏱️ Chronomètre</h2><p class="muted">L'affichage est aussi synchronisé sur le tableau.</p>
+          <div id="timerDisplay" class="timer-display">00:30</div>
+          <div class="timer-presets"><button class="btn btn-outline" data-timer-preset="10">10 s</button><button class="btn btn-outline" data-timer-preset="15">15 s</button><button class="btn btn-outline" data-timer-preset="30">30 s</button><button class="btn btn-outline" data-timer-preset="60">60 s</button></div>
+          <label for="customTimer">Durée personnalisée (secondes)</label><input id="customTimer" type="number" min="1" max="3600" value="30">
+          <div class="timer-controls"><button id="timerStart" class="btn btn-gold">Démarrer</button><button id="timerPause" class="btn btn-outline">Pause</button><button id="timerReset" class="btn btn-outline">Réinitialiser</button></div>
+        </div>
+      </section>
+      <section class="card feature-panel">
+        <div class="roster-head"><h2>📜 Historique</h2><button id="clearHistory" class="btn btn-outline" style="padding:8px 11px">Effacer</button></div>
+        <p class="muted">Les événements importants du tournoi s'affichent ici.</p><div id="historyList" class="history-list"></div>
+      </section>
       <div class="game-bottom">
         <div>
           <div class="eyebrow">STATUT</div>
@@ -1168,26 +1229,50 @@
     function leaderboardHTML() {const rows = scoreRows(); return rows.length ? rows.map((p, i) => `<div class="leaderboard-row"><span class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</span><strong>${esc(p.name)}</strong><span class="score">${p.points} pts</span></div>`).join("") : `<p class="score-note">Ajoute des participants pour commencer.</p>`;}
     function renderLeaderboard() {const h = leaderboardHTML(); if ($("lobbyLeaderboard")) $("lobbyLeaderboard").innerHTML = h; if ($("gameLeaderboard")) $("gameLeaderboard").innerHTML = h;}
     function makeRoomCode() {return Math.random().toString(36).slice(2, 8).toUpperCase();}
-    function syncRoom() {if (!roomCode) return; const current = epreuves[stage] || null; return set(ref(db, "rooms/" + roomCode), {code: roomCode, status: gameStarted ? (stage >= epreuves.length ? "finished" : "playing") : "lobby", stage, players: players.map(p => ({id: p.id, name: p.name})), scores, challenge: current ? {title: current.titre, text: current.joueurs} : null, currentSong: activeTrack ? {number: activeTrack.number, title: activeTrack.titre} : null, updatedAt: Date.now()});}
-    function tableRender(data) {$("tableRoomCode").textContent = data.code || roomCode; if (data.status === "lobby") {$("tableStageTitle").textContent = "Le tournoi va bientôt commencer"; $("tableStageText").textContent = "L'organisateur prépare les épreuves.";} else if (data.status === "finished") {$("tableStageTitle").textContent = "Tournoi terminé 🎉"; $("tableStageText").textContent = "Voici le classement final !";} else {$("tableStageTitle").textContent = data.challenge?.title || "Épreuve en cours"; $("tableStageText").textContent = data.challenge?.text || "";} const list = Array.isArray(data.players) ? data.players : []; const ranking = list.map(p => ({name: p.name || "Joueur", points: Number(data.scores?.[p.id]) || 0})).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)); $("tableLeaderboard").innerHTML = ranking.length ? ranking.map((p, i) => `<div class="leaderboard-row"><span class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</span><strong>${esc(p.name)}</strong><span class="score">${p.points} pts</span></div>`).join("") : "<p class='score-note'>Les joueurs seront affichés ici.</p>"; $("tableStatus").textContent = "SYNCHRONISÉ EN DIRECT";}
+    function syncRoom() {if (!roomCode) return; const current = epreuves[stage] || null; return set(ref(db, "rooms/" + roomCode), {code: roomCode, status: gameStarted ? (stage >= epreuves.length ? "finished" : "playing") : "lobby", stage, players: players.map(p => ({id: p.id, name: p.name})), scores, challenge: current ? {title: current.titre, text: current.joueurs} : null, currentSong: activeTrack ? {number: activeTrack.number, title: activeTrack.titre} : null, timer: {seconds: timerSeconds, running: timerRunning, endAt: timerEndAt, visible: timerVisible}, wheel: {visible: wheelVisible, text: wheelText}, updatedAt: Date.now()});}
+    function tableRender(data) {$("tableRoomCode").textContent = data.code || roomCode; if (data.status === "lobby") {$("tableStageTitle").textContent = "Le tournoi va bientôt commencer"; $("tableStageText").textContent = "L'organisateur prépare les épreuves.";} else if (data.status === "finished") {$("tableStageTitle").textContent = "Tournoi terminé 🎉"; $("tableStageText").textContent = "Voici le classement final !";} else {$("tableStageTitle").textContent = data.challenge?.title || "Épreuve en cours"; $("tableStageText").textContent = data.challenge?.text || "";} const list = Array.isArray(data.players) ? data.players : []; const ranking = list.map(p => ({name: p.name || "Joueur", points: Number(data.scores?.[p.id]) || 0})).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)); $("tableLeaderboard").innerHTML = ranking.length ? ranking.map((p, i) => `<div class="leaderboard-row"><span class="rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : i + 1}</span><strong>${esc(p.name)}</strong><span class="score">${p.points} pts</span></div>`).join("") : "<p class='score-note'>Les joueurs seront affichés ici.</p>"; const t=data.timer||{};let left=t.running&&t.endAt?Math.max(0,Math.ceil((t.endAt-Date.now())/1000)):(Number(t.seconds)||0);$("tableTimerDisplay").textContent=formatTimer(left);$("tableTimerBox").classList.toggle("hidden",!t.visible);const w=data.wheel||{};$("tableWheelDisplay").textContent=w.text||"";$("tableWheelBox").classList.toggle("hidden",!w.visible);$("tableStatus").textContent = "SYNCHRONISÉ EN DIRECT";}
     function renderPlayers() {const list = $("playerList"); list.innerHTML = players.map(p => `<li style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>${esc(p.name)}</span><button type="button" class="btn btn-outline" data-remove="${p.id}" style="padding:5px 9px">×</button></li>`).join(""); $("playerCount").textContent = players.length; $("startGame").disabled = players.length === 0; list.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {players = players.filter(p => p.id !== b.dataset.remove); renderPlayers(); if (roomCode) syncRoom();});}
     function addPlayer() {const name = $("newPlayerName").value.trim(); if (!name) return; if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {say("Ce participant est déjà dans la liste."); return;} players.push({id: crypto.randomUUID(), name: name.slice(0, 24)}); $("newPlayerName").value = ""; say(""); renderPlayers(); if (roomCode) syncRoom();}
     function addPoints(id, pts, reason) {scores[id] = (Number(scores[id]) || 0) + Math.max(0, Math.floor(Number(pts) || 0)); renderLeaderboard(); if (roomCode) syncRoom();}
     function list(items) {return Array.isArray(items) && items.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p>Non précisé.</p>";}
     function renderChallenge(ch) {$("challengeTitle").textContent = ch.titre || "Épreuve"; $("challengeContent").textContent = ch.joueurs || ""; $("hostPrivateContent").innerHTML = `<div class="private-grid"><div class="private-box"><strong>Matériel</strong>${list(ch.materiel)}</div><div class="private-box"><strong>Mise en place</strong>${list(ch.preparation)}</div><div class="private-box"><strong>Notes privées</strong><p>${esc(ch.notes || "Aucune note.")}</p></div></div>`;}
     function tempLeaderboardHTML() {const rows = players.map(p => ({id: p.id, name: p.name, points: Number(tempScores[p.id]) || 0})).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name)); return rows.map((p, i) => `<div class="temp-ranking-row"><span class="temp-rank">${i + 1}</span><strong class="temp-name">${esc(p.name)}</strong><input type="number" min="0" step="1" id="tempPts_${p.id}" placeholder="+ points"><button class="btn btn-gold" data-temp-add="${p.id}">Ajouter</button><span class="temp-score">${p.points}</span></div>`).join("");}
-    function renderTempRanking() {const panel = $("tempRankingPanel"); panel.classList.toggle("hidden", !tempRankingOpen); $("toggleTempRanking").textContent = tempRankingOpen ? "− Fermer le classement temporaire" : "＋ Classement temporaire"; if (!tempRankingOpen) return; $("tempRankingList").innerHTML = tempLeaderboardHTML(); $("tempRankingList").querySelectorAll("[data-temp-add]").forEach(b => b.onclick = () => {const id = b.dataset.tempAdd, input = $("tempPts_" + id); if (!input.value.trim()) return; tempScores[id] = (Number(tempScores[id]) || 0) + Math.max(0, Math.floor(Number(input.value) || 0)); renderTempRanking();});}
-    function renderScoring(ch) {const box = $("scoreControls"); box.innerHTML = ""; box.classList.remove("hidden"); box.innerHTML = `<div class="eyebrow">POINTAGE ORGANISATEUR</div><p class="score-note">Inscris les points de chaque joueur. Ils seront ajoutés au classement.</p>${players.map(p => `<div class="score-entry"><span>${esc(p.name)}</span><input type="number" min="0" step="1" id="pts_${p.id}" placeholder="Points"><button class="btn btn-gold" data-score="${p.id}">Ajouter</button></div>`).join("")}`; box.querySelectorAll("[data-score]").forEach(b => b.onclick = () => {const id = b.dataset.score, field = $("pts_" + id), pts = Math.max(0, Number(field.value) || 0); if (!field.value.trim()) return; addPoints(id, pts, ch.titre); field.value = "";});}
+    function renderTempRanking() {const panel = $("tempRankingPanel"); panel.classList.toggle("hidden", !tempRankingOpen); $("toggleTempRanking").textContent = tempRankingOpen ? "− Fermer le classement temporaire" : "＋ Classement temporaire"; if (!tempRankingOpen) return; $("tempRankingList").innerHTML = tempLeaderboardHTML(); $("tempRankingList").querySelectorAll("[data-temp-add]").forEach(b => b.onclick = () => {const id = b.dataset.tempAdd, input = $("tempPts_" + id); if (!input.value.trim()) return; const gained=Math.max(0,Math.floor(Number(input.value)||0));tempScores[id]=(Number(tempScores[id])||0)+gained;logEvent(`⚡ ${players.find(p=>p.id===id)?.name||"Joueur"} reçoit ${gained} point(s) temporaires.`);renderTempRanking();});}
+    function renderScoring(ch) {const box = $("scoreControls"); box.innerHTML = ""; box.classList.remove("hidden"); box.innerHTML = `<div class="eyebrow">POINTAGE ORGANISATEUR</div><p class="score-note">Inscris les points de chaque joueur. Ils seront ajoutés au classement.</p>${players.map(p => `<div class="score-entry"><span>${esc(p.name)}</span><input type="number" min="0" step="1" id="pts_${p.id}" placeholder="Points"><button class="btn btn-gold" data-score="${p.id}">Ajouter</button></div>`).join("")}`; box.querySelectorAll("[data-score]").forEach(b => b.onclick = () => {const id = b.dataset.score, field = $("pts_" + id), pts = Math.max(0, Number(field.value) || 0); if (!field.value.trim()) return; addPoints(id, pts, ch.titre); logEvent(`⭐ ${players.find(p=>p.id===id)?.name||"Joueur"} reçoit ${pts} point(s) — ${ch.titre}.`); field.value = "";});}
     function renderMusic(ch) {const active = ch.type === "blindtest"; $("musicPanel").classList.toggle("hidden", !active); if (!active) return; $("hostMusicControls").classList.remove("hidden"); $("playerAnswerArea").classList.add("hidden"); $("musicHeading").textContent = activeTrack ? `Extrait ${activeTrack.number}` : "Prêt pour le blind test"; $("musicInstructions").textContent = "Lance l'extrait, les participants répondent à voix haute ou sur papier, puis attribue les points."; $("musicAudioArea").innerHTML = activeTrack ? `<audio controls autoplay src="${esc(activeTrack.fichier)}"></audio>` : ""; const sel = $("trackSelect"); sel.innerHTML = blindTestTracks.map((t, i) => `<option value="${esc(t.id)}">Extrait ${i + 1} — ${esc(t.titre)}</option>`).join(""); $("launchTrack").disabled = !blindTestTracks.length; const awarded = awardedTracks[activeTrack?.id] || {}; $("hostAnswers").innerHTML = `<div class="eyebrow">ATTRIBUER LES POINTS POUR CET EXTRAIT</div>${players.map(p => `<div class="score-entry"><span>${esc(p.name)}</span><input type="number" min="0" step="1" id="musicpts_${p.id}" placeholder="Points" value="${awarded[p.id] ?? ""}"><button class="btn btn-gold" data-music-award="${p.id}">Valider</button></div>`).join("")}`; $("hostAnswers").querySelectorAll("[data-music-award]").forEach(b => b.onclick = () => {const id = b.dataset.musicAward, field = $("musicpts_" + id); if (!field.value.trim()) return; const pts = Math.max(0, Number(field.value) || 0); awardedTracks[activeTrack.id] = awardedTracks[activeTrack.id] || {}; const previous = awardedTracks[activeTrack.id][id]; if (previous !== undefined) scores[id] = Math.max(0, (Number(scores[id]) || 0) - previous); scores[id] = (Number(scores[id]) || 0) + pts; awardedTracks[activeTrack.id][id] = pts; renderLeaderboard(); if (roomCode) syncRoom(); b.textContent = "✓ Validé";});}
     function render() {renderLeaderboard(); if (!gameStarted) return; $("hostGameControls").classList.remove("hidden"); $("playerWait").classList.add("hidden"); const ch = epreuves[stage]; if (!ch) {show("finished"); renderFinal(); return;} $("stageCount").textContent = `ÉPREUVE ${stage + 1} / ${epreuves.length}`; $("progressBar").style.width = `${(stage + 1) / epreuves.length * 100}%`; renderChallenge(ch); $("hostPrivate").classList.remove("hidden"); renderMusic(ch); renderScoring(ch); renderTempRanking(); $("gameStatus").textContent = `${players.length} participant(s) · Épreuve ${stage + 1} sur ${epreuves.length} · Code tableau : ${roomCode}`; $("nextStage").innerHTML = stage === epreuves.length - 1 ? "Terminer le tournoi ✓" : "Épreuve suivante <span>→</span>"; show("game");}
-    function renderFinal() {const sorted = scoreRows(); $("finished").innerHTML = `<div class="finish-star">✦</div><div class="eyebrow">FIN DU TOURNOI</div><h1 class="finish-title">Bravo à tous !</h1><p>Voici le classement final de votre tournoi.</p><div class="card leaderboard" style="max-width:560px;margin:25px auto">${leaderboardHTML()}</div><div class="garland">✧　❄　✧　🎄　✧　❄　✧</div><button id="backHome" class="btn btn-gold">Retour à la préparation</button>`; $("backHome").onclick = resetTournament; show("finished");}
-    function resetTournament() {players = []; scores = {}; tempScores = {}; stage = 0; activeTrack = null; awardedTracks = {}; gameStarted = false; roomCode = ""; tempRankingOpen = false; renderPlayers(); say(""); show("home");}
+    let ceremonyStep = 0;
+    let tournamentHistory = [];
+    let prizes = ["", "", ""];
+    let timerSeconds = 30, timerRunning = false, timerEndAt = 0, timerInterval = null, timerVisible = false;
+    let wheelVisible = false, wheelText = "";
+    function logEvent(message) {tournamentHistory.unshift({message, time: new Date().toLocaleTimeString("fr-CA", {hour:"2-digit", minute:"2-digit"})}); tournamentHistory = tournamentHistory.slice(0,80); renderHistory();}
+    function renderHistory() {$("historyList").innerHTML = tournamentHistory.length ? tournamentHistory.map(e => `<div class="history-item"><time>${esc(e.time)}</time>${esc(e.message)}</div>`).join("") : `<p class="score-note">Aucun événement pour l'instant.</p>`;}
+    function formatTimer(n) {n=Math.max(0,Math.ceil(n));return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;}
+    function updateTimerDisplay() {$("timerDisplay").textContent=formatTimer(timerSeconds); if ($("tableTimerDisplay")) $("tableTimerDisplay").textContent=formatTimer(timerSeconds); if ($("tableTimerBox")) $("tableTimerBox").classList.toggle("hidden",!timerVisible);}
+    function publishTimer() {if (roomCode) syncRoom();}
+    function startTimer(seconds) {timerVisible=true;timerSeconds=Math.max(1,Math.min(3600,Math.floor(Number(seconds)||30))); timerRunning=true;timerEndAt=Date.now()+timerSeconds*1000; if(timerInterval)clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds=Math.max(0,Math.ceil((timerEndAt-Date.now())/1000));updateTimerDisplay();if(timerSeconds<=0){timerRunning=false;timerEndAt=0;clearInterval(timerInterval);timerInterval=null;logEvent("⏱️ Le chronomètre est terminé.");publishTimer();}else if(timerSeconds%5===0)publishTimer();},200);updateTimerDisplay();publishTimer();logEvent(`⏱️ Chronomètre lancé pour ${formatTimer(timerSeconds)}.`);}
+    function pauseTimer() {if(!timerRunning)return;timerSeconds=Math.max(0,Math.ceil((timerEndAt-Date.now())/1000));timerRunning=false;timerEndAt=0;if(timerInterval){clearInterval(timerInterval);timerInterval=null;}updateTimerDisplay();publishTimer();logEvent("⏸️ Chronomètre mis en pause.");}
+    function resetTimer() {timerVisible=false;timerRunning=false;timerEndAt=0;timerSeconds=Math.max(1,Math.min(3600,Math.floor(Number($("customTimer").value)||30)));if(timerInterval){clearInterval(timerInterval);timerInterval=null;}updateTimerDisplay();publishTimer();logEvent("🔄 Chronomètre réinitialisé.");}
+    function spinWheel() {if(!players.length){$("wheelDisplay").textContent="Ajoute des joueurs d'abord";return;}wheelVisible=true;wheelText="🎡 La roue tourne…";publishTimer();const winner=players[Math.floor(Math.random()*players.length)];const btn=$("spinWheel");btn.disabled=true;let n=0;const duration=1800;const wheel=setInterval(()=>{const p=players[Math.floor(Math.random()*players.length)];wheelText="🎡 "+p.name;$("wheelDisplay").textContent=wheelText;n++;if(n>=18){clearInterval(wheel);wheelText=`🎉 ${winner.name} 🎉`;$("wheelDisplay").innerHTML=`🎉 <span class="celebrate">${esc(winner.name)}</span> 🎉`;btn.disabled=false;publishTimer();logEvent(`🎡 Tirage de la roue : ${winner.name}.`);}},duration/18);}
+    const medals=["🥇","🥈","🥉"], placeNames=["1RE PLACE","2E PLACE","3E PLACE"];
+    function renderCeremony() {const sorted=scoreRows().slice(0,3);const rankIndex=ceremonyStep>0?[2,1,0][ceremonyStep-1]:-1;let reveal="";if(rankIndex>=0){const player=sorted[rankIndex];reveal=`<div class="ceremony-reveal celebrate"><div class="ceremony-place">${placeNames[rankIndex]}</div><div class="ceremony-winner">${medals[rankIndex]} ${esc(player?.name||"—")}</div><div class="ceremony-gift">🎁 ${esc(prizes[rankIndex]||"Prix non précisé")}</div></div>`;}
+      $("ceremonyContent").innerHTML=`<div class="prize-list">${prizes.map((gift,i)=>`<div class="prize-card"><div class="prize-medal">${medals[i]}</div><div><strong>${i+1}${i===0?"er":"e"} prix</strong><span>${esc(gift||"Cadeau à préciser")}</span></div></div>`).join("")}</div>${reveal}<div class="timer-controls"><button id="revealNext" class="btn btn-gold">${ceremonyStep<3?"Révéler "+(ceremonyStep===0?"la 3e place 🥉":ceremonyStep===1?"la 2e place 🥈":"le grand gagnant 🥇")+" 🎉":"Cérémonie terminée ✨"}</button>${ceremonyStep>0?'<button id="revealRestart" class="btn btn-outline">Recommencer</button>':""}</div>`;
+      $("revealNext").disabled=ceremonyStep>=3;$("revealNext").onclick=()=>{ceremonyStep++;renderCeremony();if(ceremonyStep===3)logEvent(`🏆 Grand gagnant : ${sorted[0]?.name||"—"} !`);};if($("revealRestart"))$("revealRestart").onclick=()=>{ceremonyStep=0;renderCeremony();};}
+    function renderFinal() {const sorted = scoreRows(); $("finished").innerHTML = `<div class="finish-star">✦</div><div class="eyebrow">FIN DU TOURNOI</div><h1 class="finish-title">Bravo à tous !</h1><p>Voici le classement final de votre tournoi.</p><div class="card leaderboard" style="max-width:560px;margin:25px auto">${leaderboardHTML()}</div><section class="card ceremony"><h2>🎉 Cérémonie des prix</h2><p class="score-note">Les trois cadeaux sont associés automatiquement aux trois premières positions. Révèle les gagnants un par un !</p><div id="ceremonyContent"></div></section><div class="garland">✧　❄　✧　🎄　✧　❄　✧</div><button id="backHome" class="btn btn-gold">Retour à la préparation</button>`;ceremonyStep=0;renderCeremony();$("backHome").onclick=resetTournament;show("finished");}
+    function resetTournament() {players = []; scores = {}; tempScores = {}; stage = 0; activeTrack = null; awardedTracks = {}; gameStarted = false; roomCode = ""; tempRankingOpen = false; tournamentHistory=[];ceremonyStep=0;timerRunning=false;timerEndAt=0;timerSeconds=30;timerVisible=false;wheelVisible=false;wheelText="";if(timerInterval){clearInterval(timerInterval);timerInterval=null;}renderHistory();updateTimerDisplay();renderPlayers(); say(""); show("home");}
     $("addPlayer").onclick = addPlayer; $("newPlayerName").addEventListener("keydown", e => {if (e.key === "Enter") addPlayer();}); $("resetSetup").onclick = () => {players = []; tempScores = {}; renderPlayers();};
-    $("startGame").onclick = async () => {if (!players.length) return; gameStarted = true; stage = 0; roomCode = makeRoomCode(); try {await syncRoom();} catch (e) {alert("Firebase ne répond pas : " + e.message); gameStarted = false; roomCode = ""; return;} render(); $("gameStatus").textContent = `${players.length} participant(s) · Épreuve 1 sur ${epreuves.length} · Code tableau : ${roomCode}`;};
-    $("nextStage").onclick = async () => {stage++; activeTrack = null; await syncRoom(); if (stage >= epreuves.length) renderFinal(); else render();};
+    $("startGame").onclick = async () => {if (!players.length) return; prizes=[ $("prize1").value.trim(),$("prize2").value.trim(),$("prize3").value.trim() ];tournamentHistory=[];timerVisible=false;timerRunning=false;timerEndAt=0;wheelVisible=false;wheelText="";logEvent("🎄 Le tournoi commence !");gameStarted = true; stage = 0; roomCode = makeRoomCode(); try {await syncRoom();} catch (e) {alert("Firebase ne répond pas : " + e.message); gameStarted = false; roomCode = ""; return;} render(); $("gameStatus").textContent = `${players.length} participant(s) · Épreuve 1 sur ${epreuves.length} · Code tableau : ${roomCode}`;};
+    $("nextStage").onclick = async () => {logEvent(`➡️ Épreuve terminée : ${epreuves[stage]?.titre||"Fin"}.`);timerVisible=false;timerRunning=false;timerEndAt=0;if(timerInterval){clearInterval(timerInterval);timerInterval=null;}updateTimerDisplay();stage++; activeTrack = null; await syncRoom(); if (stage >= epreuves.length) renderFinal(); else render();};
     $("endGame").onclick = async () => {stage = epreuves.length; await syncRoom(); renderFinal();};
-    $("launchTrack").onclick = async () => {const t = blindTestTracks.find(x => x.id === $("trackSelect").value); if (!t) return; activeTrack = {...t, number: blindTestTracks.indexOf(t) + 1}; await syncRoom(); renderMusic(epreuves[stage]);};
+    $("launchTrack").onclick = async () => {const t = blindTestTracks.find(x => x.id === $("trackSelect").value); if (!t) return; activeTrack = {...t, number: blindTestTracks.indexOf(t) + 1}; logEvent(`🎵 Extrait lancé : ${activeTrack.titre}.`); await syncRoom(); renderMusic(epreuves[stage]);};
     $("leaveGame").onclick = resetTournament;
+    ["prize1","prize2","prize3"].forEach((id,i)=>$(id).addEventListener("input",()=>{prizes[i]=$(id).value.trim();}));
+    $("spinWheel").onclick=spinWheel;$("wheelReset").onclick=()=>{wheelVisible=false;wheelText="";$("wheelDisplay").textContent="Prêt pour le tirage";publishTimer();};
+    document.querySelectorAll("[data-timer-preset]").forEach(b=>b.onclick=()=>{$("customTimer").value=b.dataset.timerPreset;timerSeconds=Number(b.dataset.timerPreset);timerVisible=false;updateTimerDisplay();publishTimer();});
+    $("timerStart").onclick=()=>startTimer($("customTimer").value);$("timerPause").onclick=pauseTimer;$("timerReset").onclick=resetTimer;
+    $("clearHistory").onclick=()=>{tournamentHistory=[];renderHistory();};
+    renderHistory();updateTimerDisplay();
     $("toggleTempRanking").onclick = () => {tempRankingOpen = !tempRankingOpen; renderTempRanking();};
     $("resetTempRanking").onclick = () => {tempScores = {}; renderTempRanking();};
     $("openTableSetup").onclick = () => show("tableSetup");
